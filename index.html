@@ -1,0 +1,21 @@
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Gatitos desde una API</title>
+  </head>
+  <body>
+    <h1>¡Mira un gatito aleatorio! 🐱</h1>
+    <button onclick="getCat()">Ver gatito</button>
+    <div id="cat"></div>
+
+    <script>
+      async function getCat() {
+        const res = await fetch("https://api.thecatapi.com/v1/images/search");
+        const data = await res.json();
+        document.getElementById("cat").innerHTML =
+          <img src="${data[0].url}" width="300"/>;
+      }
+    </script>
+  </body>
+</html>
